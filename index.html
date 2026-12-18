@@ -28,10 +28,11 @@ p{color:#a9a9cf;font-weight:700;margin:0 0 22px}
   <h1>Deutsch-Trainer 🇩🇪</h1>
   <p>Practica la gramática de cada lección con juegos rápidos.</p>
   <a class="l" href="lektion-01.html"><div class="n">1</div><div><b>Lektion 1 · Verben konjugieren</b><span>Terminaciones, sein, pronombres, preguntas W, Ja/Nein/Doch</span></div></a>
-  <a class="l off"><div class="n">2</div><div><b>Lektion 2 · Starke Verben</b><span>Muy pronto…</span></div></a>
+  <a class="l" href="lektion-02.html"><div class="n">2</div><div><b>Lektion 2 · Starke Verben</b><span>fahren → fährst, sprechen → sprichst, haben, wissen, werden</span></div></a>
+  <a class="l off"><div class="n">3</div><div><b>Lektion 3</b><span>Muy pronto…</span></div></a>
 </div>
 <script>
-try{const d=JSON.parse(localStorage.getItem('dt-l1'));if(d&&d.xp)document.getElementById('xp').textContent='⚡ '+d.xp+' XP'}catch(e){}
+try{let x=0;['dt-l1','dt-l2'].forEach(k=>{const d=JSON.parse(localStorage.getItem(k));if(d&&d.xp)x+=d.xp});if(x)document.getElementById('xp').textContent='⚡ '+x+' XP'}catch(e){}
 </script>
 </body>
 </html>

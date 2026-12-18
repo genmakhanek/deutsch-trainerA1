@@ -80,7 +80,7 @@ details ul{margin:6px 0 0;padding-left:18px;color:var(--mut)}
 <script>
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const MODES={end:'Terminaciones',sein:'Verbo sein',form:'Escribe el verbo',pron:'Pronombres',w:'Preguntas W',jnd:'Ja · Nein · Doch',satz:'Ordena la frase',mix:'Prueba final',blitz:'Blitz 60 s'};
+const MODES={end:'Terminaciones',sein:'Verbo sein',form:'Escribe el verbo',pron:'Pronombres',w:'Preguntas W',jnd:'Ja · Nein · Doch',satz:'Ordena la frase',mix:'Prueba final',blitz:'Blitz 60 s',l2pick:'Elige la forma',l2group:'¿Cómo cambia?',l2form:'Escribe el verbo',l2undu:'Und du?',l2match:'Parejas',l2sig:'¿Qué significa?',l2hwh:'haben · wissen · werden',l2mix:'Prueba final',l2blitz:'Blitz 60 s'};
 let PASS='',ROWS=[],SEL='';
 try{PASS=sessionStorage.getItem('dt-pass')||''}catch(e){}
 async function api(path,opt={}){const r=await fetch(path,{...opt,headers:{'x-pass':PASS,'content-type':'application/json'}});
@@ -91,7 +91,8 @@ async function load(){
     $('#lerr').textContent=e.message==='auth'?'Contraseña incorrecta.':e.message==='nopass'?'Falta configurar la contraseña en Cloudflare (TEACHER_PASS).':'No se pudo conectar.';return}
   try{sessionStorage.setItem('dt-pass',PASS)}catch(e){}
   $('#login').classList.add('hidden');$('#app').classList.remove('hidden');render()}
-const pct=r=>r.mode==='blitz'?null:(r.total?r.ok/r.total:0);
+const isB=m=>/blitz$/.test(m);
+const pct=r=>isB(r.mode)?null:(r.total?r.ok/r.total:0);
 const col=p=>p>=.9?'var(--ok)':p>=.7?'#3a8f5c':p>=.5?'var(--mid)':'var(--bad)';
 const fdate=ts=>new Date(ts).toLocaleString('es-MX',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'});
 const fsecs=s=>s>=60?Math.floor(s/60)+' min '+(s%60)+' s':s+' s';
@@ -109,9 +110,9 @@ function render(){
   const rows=SEL?ROWS.filter(r=>r.name===SEL):ROWS;
   // resumen por juego
   if(SEL){const by={};rows.forEach(r=>{(by[r.mode]=by[r.mode]||[]).push(r)});
-    $('#modesum').innerHTML=Object.keys(MODES).filter(k=>by[k]).map(k=>{const rs=by[k];
-      if(k==='blitz')return `<div class="mo"><b>${MODES[k]}</b>Récord: ${Math.max(...rs.map(r=>r.ok))} · ${rs.length}×</div>`;
-      const best=Math.max(...rs.map(pct));return `<div class="mo"><b>${MODES[k]}</b><span style="color:${col(best)}">Mejor: ${Math.round(best*100)} %</span> · ${rs.length}×</div>`}).join('')}
+    $('#modesum').innerHTML=Object.keys(MODES).filter(k=>by[k]).map(k=>{const rs=by[k],L=k.startsWith('l2')?'L2 · ':'L1 · ';
+      if(isB(k))return `<div class="mo"><b>${L}${MODES[k]}</b>Récord: ${Math.max(...rs.map(r=>r.ok))} · ${rs.length}×</div>`;
+      const best=Math.max(...rs.map(pct));return `<div class="mo"><b>${L}${MODES[k]}</b><span style="color:${col(best)}">Mejor: ${Math.round(best*100)} %</span> · ${rs.length}×</div>`}).join('')}
   else $('#modesum').innerHTML='';
   $('#tb').innerHTML=rows.map(r=>{const p=pct(r);let mist=[];try{mist=JSON.parse(r.mist)||[]}catch(e){}
     const res=p===null?`<span class="badge" style="background:var(--pri)">⚡ ${r.ok} correctas</span>`:`<span class="badge" style="background:${col(p)}">${r.ok}/${r.total}</span>`;

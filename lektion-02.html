@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lektion 2 · Starke Verben</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#141428;--card:#1f1f3d;--card2:#2a2a52;--line:#3a3a6a;--txt:#f4f4ff;--mut:#a9a9cf;--acc:#ffcc00;--ok:#2ecc71;--bad:#ff5a5f;--pri:#7c5cff;
+--ich:#ff8a3d;--du:#ffd23f;--s3:#3ddc97;--wir:#5aa9ff;--ihr:#c77dff;--p3:#ff6fae}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:Nunito,system-ui,sans-serif;color:var(--txt);min-height:100vh;
+background:radial-gradient(1000px 600px at 0% -10%,#3b2a80 0,transparent 60%),radial-gradient(900px 500px at 110% 0%,#0f4470 0,transparent 55%),var(--bg)}
+.wrap{max-width:760px;margin:0 auto;padding:16px 16px 70px}
+a{color:inherit}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.flag{width:34px;height:24px;border-radius:5px;background:linear-gradient(#111 0 33%,#dd2a2a 33% 66%,#ffcc00 66%);box-shadow:0 2px 8px #0006}
+.brand b{font-size:1.05rem;font-weight:900}
+.brand small{display:block;color:var(--mut);font-weight:700;font-size:.78rem}
+.pill{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:6px 12px;font-weight:800;font-size:.9rem;white-space:nowrap}
+.iconbtn{background:var(--card);border:1px solid var(--line);color:var(--txt);border-radius:12px;padding:7px 10px;font-size:1rem;cursor:pointer}
+h1{font-size:1.7rem;margin:6px 0 2px;font-weight:900;line-height:1.15}
+.sub{color:var(--mut);margin:0 0 16px;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.mode{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:18px;padding:14px;cursor:pointer;text-align:left;color:var(--txt);font:inherit;transition:transform .12s,border-color .12s;position:relative}
+.mode:hover{transform:translateY(-3px);border-color:var(--pri)}
+.mode .ic{font-size:1.8rem}
+.mode b{display:block;font-size:1.08rem;font-weight:900;margin-top:4px}
+.mode i{display:block;color:var(--acc);font-style:normal;font-weight:800;font-size:.8rem}
+.mode span.d{display:block;color:var(--mut);font-size:.88rem;font-weight:700;margin-top:4px}
+.mode .stars{position:absolute;top:12px;right:12px;font-size:.9rem;letter-spacing:1px}
+.mode.wide{grid-column:1/-1;display:flex;align-items:center;gap:14px;background:linear-gradient(120deg,#5a3dff,#2b7bff)}
+.mode.wide .d{color:#e6e6ff}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:0 10px 30px #0005}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.bar{flex:1;height:12px;background:#0004;border-radius:99px;overflow:hidden}
+.bar>div{height:100%;width:0;background:linear-gradient(90deg,var(--ok),var(--acc));border-radius:99px;transition:width .3s}
+.bar.time>div{background:linear-gradient(90deg,var(--bad),var(--acc))}
+.label{color:var(--mut);font-weight:800;font-size:.92rem;margin-bottom:8px}
+.label i{color:var(--acc);font-style:normal}
+.q{font-size:1.55rem;font-weight:800;line-height:1.45;margin:6px 0 18px;min-height:2.4em}
+.q .old{font-size:1.05rem;color:var(--mut);font-weight:700}
+.q .es{display:block;font-size:1rem;color:var(--mut);font-weight:700;margin-top:4px}
+.blank{display:inline-block;min-width:60px;border-bottom:3px dashed var(--acc);color:transparent;margin:0 2px}
+.fill{color:var(--acc);border-bottom:3px solid var(--acc);padding:0 2px}
+.fill.bad{color:var(--bad);border-color:var(--bad);text-decoration:line-through}
+.subj{font-weight:900}
+sup.tag{font-size:.62rem;background:var(--card2);border:1px solid var(--line);border-radius:6px;padding:1px 5px;margin-left:3px;color:var(--mut);vertical-align:super}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:10px}
+.opts.wide{grid-template-columns:1fr}
+.opt{background:var(--card2);border:2px solid var(--line);color:var(--txt);font:inherit;font-weight:900;font-size:1.25rem;padding:14px 10px;border-radius:14px;cursor:pointer;transition:transform .08s,background .12s}
+.opts.wide .opt{font-size:1.08rem;text-align:left;padding:13px 16px}
+.opt:hover:not(:disabled){transform:translateY(-2px);border-color:var(--pri)}
+.opt:disabled{cursor:default;opacity:.55}
+.opt.ok{background:#1d5c3a;border-color:var(--ok);opacity:1}
+.opt.bad{background:#6b2326;border-color:var(--bad);opacity:1}
+.inrow{display:flex;gap:10px}
+input.ans{flex:1;font:inherit;font-size:1.35rem;font-weight:800;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:#0003;color:var(--txt);outline:none;min-width:0}
+input.ans:focus{border-color:var(--pri)}
+.keys{display:flex;gap:8px;margin-top:10px}
+.key{background:var(--card2);border:1px solid var(--line);color:var(--txt);font:inherit;font-weight:900;font-size:1.1rem;width:48px;height:42px;border-radius:10px;cursor:pointer}
+.btn{background:linear-gradient(135deg,var(--pri),#4f7dff);border:0;color:#fff;font:inherit;font-weight:900;font-size:1.1rem;padding:13px 22px;border-radius:14px;cursor:pointer;box-shadow:0 6px 18px #5a5aff55}
+.btn:disabled{opacity:.4;cursor:default;box-shadow:none}
+.btn.ghost{background:var(--card2);box-shadow:none;border:1px solid var(--line)}
+.tiles{display:flex;flex-wrap:wrap;gap:8px;min-height:58px;padding:10px;border-radius:14px}
+.tiles.answer{background:#0003;border:2px dashed var(--line);margin-bottom:12px}
+.tile{background:var(--card2);border:2px solid var(--line);color:var(--txt);font:inherit;font-weight:800;font-size:1.15rem;padding:8px 14px;border-radius:12px;cursor:pointer}
+.tile.v{border-color:var(--acc)}
+.punct{font-size:1.5rem;font-weight:900;align-self:center;color:var(--mut)}
+.fb{margin-top:16px;border-radius:16px;padding:14px 16px;display:none;font-weight:700;line-height:1.45}
+.fb.show{display:block;animation:pop .25s}
+.fb.ok{background:#173f2c;border:1px solid var(--ok)}
+.fb.bad{background:#46191c;border:1px solid var(--bad)}
+.fb h3{margin:0 0 4px;font-size:1.25rem;font-weight:900}
+.fb .corr{font-size:1.15rem;font-weight:900;color:var(--acc)}
+.fb .exp{color:#e3e3ff;font-weight:700;margin-top:4px}
+.actions{display:flex;justify-content:flex-end;gap:10px;margin-top:14px}
+.streak{font-weight:900;color:var(--acc);min-width:52px;text-align:right}
+@keyframes pop{from{transform:scale(.96);opacity:0}to{transform:none;opacity:1}}
+@keyframes shake{0%,100%{transform:none}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.shake{animation:shake .3s}
+.end{text-align:center}
+.end .big{font-size:3.4rem;font-weight:900;margin:4px 0}
+.end .st{font-size:2.4rem;letter-spacing:6px}
+.mist{text-align:left;margin:16px 0 0;padding:0;list-style:none}
+.mist li{background:var(--card2);border-radius:12px;padding:10px 12px;margin-bottom:8px;font-weight:700}
+.mist li b{color:var(--acc)}
+.cheat h2{font-size:1.15rem;margin:22px 0 8px;font-weight:900}
+.cheat h2:first-child{margin-top:0}
+.cheat p{color:#dcdcff;font-weight:700;margin:6px 0}
+.tbls{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+table.cj{width:100%;border-collapse:collapse;background:var(--card2);border-radius:14px;overflow:hidden;font-weight:800}
+table.cj th{background:#0003;padding:8px;font-size:.95rem;color:var(--acc)}
+table.cj td{padding:6px 10px;border-top:1px solid var(--line)}
+table.cj td:first-child{color:var(--mut);width:45%}
+table.cj em{font-style:normal;color:var(--acc)}
+.note{background:#2b2a12;border:1px solid #6b5f1a;border-radius:12px;padding:10px 12px;font-weight:700;margin-top:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-weight:800}
+.chip b{color:var(--acc)}
+.pos{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.pos span{background:var(--card2);border-radius:10px;padding:6px 10px;font-weight:800}
+.pos span.v{background:var(--acc);color:#222}
+.hidden{display:none!important}
+.match{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.match .col{display:flex;flex-direction:column;gap:10px}
+.mt{background:var(--card2);border:2px solid var(--line);color:var(--txt);font:inherit;font-weight:900;font-size:1.15rem;padding:12px;border-radius:14px;cursor:pointer}
+.mt.sel{border-color:var(--acc);background:#4a4216}
+.mt.done{background:#1d5c3a;border-color:var(--ok);opacity:.75;cursor:default}
+.mt.no{background:#6b2326;border-color:var(--bad)}
+.modal{position:fixed;inset:0;background:#0009;display:grid;place-items:center;z-index:50;padding:16px}
+.modal .card{max-width:420px;width:100%;text-align:center}
+.modal h2{margin:0 0 6px;font-weight:900}
+.modal input{width:100%;margin:12px 0}
+.confetti{position:fixed;top:-20px;width:10px;height:14px;border-radius:2px;z-index:99;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+@media(max-width:520px){.q{font-size:1.3rem}h1{font-size:1.4rem}.opt{font-size:1.1rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a class="brand" href="index.html"><div class="flag"></div><div><b>Deutsch-Trainer</b><small>Lektion 2 · Starke Verben</small></div></a>
+  <div style="display:flex;gap:8px;align-items:center">
+    <button class="pill" id="who" style="color:var(--txt);cursor:pointer;font:inherit;font-weight:800"></button>
+    <span class="pill" id="xp">⚡ 0 XP</span>
+    <button class="iconbtn" id="snd" title="Sonido">🔊</button>
+  </div>
+</header>
+
+<!-- MENU -->
+<section id="menu">
+  <h1>Lektion 2 · Starke Verben 🦾</h1>
+  <p class="sub">Elige un juego. Gana estrellas ⭐ y XP. ¡Intenta llegar a 3 estrellas en todo!</p>
+  <div class="grid" id="modes"></div>
+</section>
+
+<!-- CHEAT SHEET -->
+<section id="cheat" class="hidden">
+  <div class="card cheat">
+    <h2>1️⃣ La regla de oro</h2>
+    <p>Los verbos fuertes cambian la vocal <b>solo con du y er/sie/es</b>. Con las demás personas son normales.</p>
+    <div class="tbls">
+      <table class="cj"><tr><th colspan="2">fahren (a → ä)</th></tr>
+        <tr><td style="color:var(--ich)">ich</td><td>fahre</td></tr>
+        <tr><td style="color:var(--du)">du</td><td>f<em>ä</em>hrst</td></tr>
+        <tr><td style="color:var(--s3)">er/sie/es</td><td>f<em>ä</em>hrt</td></tr>
+        <tr><td style="color:var(--wir)">wir</td><td>fahren</td></tr>
+        <tr><td style="color:var(--ihr)">ihr</td><td>fahrt</td></tr>
+        <tr><td style="color:var(--p3)">sie/Sie</td><td>fahren</td></tr></table>
+      <table class="cj"><tr><th colspan="2">sprechen (e → i)</th></tr>
+        <tr><td style="color:var(--ich)">ich</td><td>spreche</td></tr>
+        <tr><td style="color:var(--du)">du</td><td>spr<em>i</em>chst</td></tr>
+        <tr><td style="color:var(--s3)">er/sie/es</td><td>spr<em>i</em>cht</td></tr>
+        <tr><td style="color:var(--wir)">wir</td><td>sprechen</td></tr>
+        <tr><td style="color:var(--ihr)">ihr</td><td>sprecht</td></tr>
+        <tr><td style="color:var(--p3)">sie/Sie</td><td>sprechen</td></tr></table>
+    </div>
+    <h2>2️⃣ Los 4 grupos</h2>
+    <div class="tbls">
+      <table class="cj"><tr><th colspan="2">a → ä</th></tr>
+        <tr><td>fahren</td><td>f<em>ä</em>hrst · f<em>ä</em>hrt</td></tr>
+        <tr><td>schlafen</td><td>schl<em>ä</em>fst · schl<em>ä</em>ft</td></tr>
+        <tr><td>tragen</td><td>tr<em>ä</em>gst · tr<em>ä</em>gt</td></tr>
+        <tr><td>waschen</td><td>w<em>ä</em>schst · w<em>ä</em>scht</td></tr>
+        <tr><td>halten ⚠️</td><td>h<em>ä</em>ltst · h<em>ä</em>lt</td></tr></table>
+      <table class="cj"><tr><th colspan="2">au → äu</th></tr>
+        <tr><td>laufen</td><td>l<em>äu</em>fst · l<em>äu</em>ft</td></tr></table>
+      <table class="cj"><tr><th colspan="2">e → i</th></tr>
+        <tr><td>essen ⚠️</td><td><em>i</em>sst · <em>i</em>sst</td></tr>
+        <tr><td>geben</td><td>g<em>i</em>bst · g<em>i</em>bt</td></tr>
+        <tr><td>helfen</td><td>h<em>i</em>lfst · h<em>i</em>lft</td></tr>
+        <tr><td>nehmen ⚠️</td><td>n<em>imm</em>st · n<em>imm</em>t</td></tr>
+        <tr><td>sprechen</td><td>spr<em>i</em>chst · spr<em>i</em>cht</td></tr>
+        <tr><td>treffen</td><td>tr<em>i</em>ffst · tr<em>i</em>fft</td></tr>
+        <tr><td>vergessen</td><td>verg<em>i</em>sst · verg<em>i</em>sst</td></tr>
+        <tr><td>werfen</td><td>w<em>i</em>rfst · w<em>i</em>rft</td></tr></table>
+      <table class="cj"><tr><th colspan="2">e → ie</th></tr>
+        <tr><td>sehen</td><td>s<em>ie</em>hst · s<em>ie</em>ht</td></tr>
+        <tr><td>lesen ⚠️</td><td>l<em>ie</em>st · l<em>ie</em>st</td></tr>
+        <tr><td>empfehlen</td><td>empf<em>ie</em>hlst · empf<em>ie</em>hlt</td></tr></table>
+    </div>
+    <p class="note">⚠️ <b>halten:</b> er hält (sin -t extra), ihr haltet · <b>essen / vergessen / lesen:</b> du isst, du vergisst, du liest (no se repite la s) · <b>nehmen:</b> du nimmst, er nimmt (h → mm)</p>
+    <h2>3️⃣ Los súper irregulares</h2>
+    <div class="tbls">
+      <table class="cj"><tr><th colspan="2">haben (tener)</th></tr>
+        <tr><td>ich</td><td>habe</td></tr><tr><td>du</td><td><em>hast</em></td></tr><tr><td>er/sie/es</td><td><em>hat</em></td></tr>
+        <tr><td>wir</td><td>haben</td></tr><tr><td>ihr</td><td>habt</td></tr><tr><td>sie/Sie</td><td>haben</td></tr></table>
+      <table class="cj"><tr><th colspan="2">wissen (saber)</th></tr>
+        <tr><td>ich</td><td><em>weiß</em></td></tr><tr><td>du</td><td><em>weißt</em></td></tr><tr><td>er/sie/es</td><td><em>weiß</em></td></tr>
+        <tr><td>wir</td><td>wissen</td></tr><tr><td>ihr</td><td>wisst</td></tr><tr><td>sie/Sie</td><td>wissen</td></tr></table>
+      <table class="cj"><tr><th colspan="2">werden (volverse)</th></tr>
+        <tr><td>ich</td><td>werde</td></tr><tr><td>du</td><td><em>wirst</em></td></tr><tr><td>er/sie/es</td><td><em>wird</em></td></tr>
+        <tr><td>wir</td><td>werden</td></tr><tr><td>ihr</td><td>werdet</td></tr><tr><td>sie/Sie</td><td>werden</td></tr></table>
+    </div>
+    <p class="note">💡 Truco: si sabes la forma de <b>du</b>, ya sabes la de <b>er/sie/es</b>: du fährst → er fährt · du siehst → er sieht.</p>
+    <div class="actions"><button class="btn" onclick="show('menu')">¡Listo, a jugar! 🎮</button></div>
+  </div>
+</section>
+
+<!-- PLAY -->
+<section id="play" class="hidden">
+  <div class="card" id="qcard">
+    <div class="top">
+      <button class="iconbtn" onclick="quit()" title="Salir">✕</button>
+      <div class="bar" id="bar"><div></div></div>
+      <span class="streak" id="streak"></span>
+    </div>
+    <div class="label" id="qlabel"></div>
+    <div class="q" id="qtext"></div>
+    <div id="qbody"></div>
+    <div class="fb" id="fb"></div>
+    <div class="actions"><button class="btn hidden" id="next">Weiter ➜</button></div>
+  </div>
+</section>
+
+<!-- END -->
+<section id="end" class="hidden"><div class="card end" id="endcard"></div></section>
+</div>
+
+<div class="modal hidden" id="namebox"><div class="card">
+  <h2>👋 Hallo! Wie heißt du?</h2>
+  <p class="sub" style="margin:0">Escribe tu nombre para que tu maestra vea tu progreso.</p>
+  <input class="ans" id="nameinp" maxlength="40" placeholder="Tu nombre">
+  <button class="btn" id="namebtn">Los geht's! 🚀</button>
+</div></div>
+<script>
+const $=s=>document.querySelector(s);
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const norm=s=>s.trim().toLowerCase().replace(/\s+/g,' ').replace(/[.?!]$/,'');
+
+/* ---------- storage ---------- */
+const KEY='dt-l2';
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||{best:{},xp:0}}catch(e){return{best:{},xp:0}}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(DATA))}catch(e){}}
+let DATA=load();
+let SOUND=true;try{SOUND=localStorage.getItem('dt-sound')!=='0'}catch(e){}
+
+/* ---------- sound ---------- */
+let AC=null;
+function beep(ok){if(!SOUND)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();
+  const notes=ok?[660,880]:[220,170];notes.forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain();o.type=ok?'triangle':'sawtooth';o.frequency.value=f;
+  g.gain.setValueAtTime(.0001,AC.currentTime+i*.09);g.gain.exponentialRampToValueAtTime(.15,AC.currentTime+i*.09+.02);g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+i*.09+.16);
+  o.connect(g).connect(AC.destination);o.start(AC.currentTime+i*.09);o.stop(AC.currentTime+i*.09+.18)})}catch(e){}}
+$('#snd').onclick=()=>{SOUND=!SOUND;$('#snd').textContent=SOUND?'🔊':'🔇';try{localStorage.setItem('dt-sound',SOUND?'1':'0')}catch(e){}};
+$('#snd').textContent=SOUND?'🔊':'🔇';
+
+/* ---------- grammar data ---------- */
+const PERS=['ich','du','s3','wir','ihr','p3'];
+const PI={ich:0,du:1,s3:2,wir:3,ihr:4,p3:5};
+const PLAB={ich:'ich',du:'du',s3:'er/sie/es',wir:'wir',ihr:'ihr',p3:'sie/Sie'};
+const SUBJ={
+  ich:[{t:'Ich'}],du:[{t:'Du'}],
+  s3:[{t:'Er'},{t:'Sie',tag:'ella'},{t:'Carlos'},{t:'Lena'},{t:'Das Mädchen'},{t:'Frau Weber'},{t:'Mein Freund'}],
+  wir:[{t:'Wir'},{t:'Carlos und ich'},{t:'Mein Bruder und ich'}],
+  ihr:[{t:'Ihr'},{t:'Lena und du'}],
+  p3:[{t:'Max und Anna'},{t:'Die Kinder'},{t:'Sie',tag:'ellos'},{t:'Sie',tag:'usted'}]
+};
+const GL={a:'a → ä',au:'au → äu',i:'e → i',ie:'e → ie',x:'irregular',r:'no cambia'};
+const V=[
+ {inf:'fahren',es:'ir (en vehículo)',g:'a',f:['fahre','fährst','fährt','fahren','fahrt','fahren'],c:['nach Berlin','mit dem Bus','Fahrrad']},
+ {inf:'schlafen',es:'dormir',g:'a',f:['schlafe','schläfst','schläft','schlafen','schlaft','schlafen'],c:['lange','gut','bis 10 Uhr']},
+ {inf:'tragen',es:'llevar puesto / cargar',g:'a',f:['trage','trägst','trägt','tragen','tragt','tragen'],c:['eine Jacke','schwarze Schuhe','die Tasche']},
+ {inf:'waschen',es:'lavar',g:'a',f:['wasche','wäschst','wäscht','waschen','wascht','waschen'],c:['das Auto','die Wäsche']},
+ {inf:'halten',es:'sostener / detenerse',g:'a',f:['halte','hältst','hält','halten','haltet','halten'],c:['hier','die Tasche']},
+ {inf:'laufen',es:'correr / caminar',g:'au',f:['laufe','läufst','läuft','laufen','lauft','laufen'],c:['im Park','schnell','nach Hause']},
+ {inf:'essen',es:'comer',g:'i',f:['esse','isst','isst','essen','esst','essen'],c:['Pizza','Tacos','einen Apfel']},
+ {inf:'geben',es:'dar',g:'i',f:['gebe','gibst','gibt','geben','gebt','geben'],c:['Paul das Buch','eine Party']},
+ {inf:'helfen',es:'ayudar',g:'i',f:['helfe','hilfst','hilft','helfen','helft','helfen'],c:['Peter','zu Hause']},
+ {inf:'nehmen',es:'tomar / agarrar',g:'i',f:['nehme','nimmst','nimmt','nehmen','nehmt','nehmen'],c:['eine Pizza','den Bus']},
+ {inf:'sprechen',es:'hablar',g:'i',f:['spreche','sprichst','spricht','sprechen','sprecht','sprechen'],c:['Deutsch','mit Max','schnell']},
+ {inf:'treffen',es:'encontrarse con',g:'i',f:['treffe','triffst','trifft','treffen','trefft','treffen'],c:['Freunde','Lena im Café']},
+ {inf:'vergessen',es:'olvidar',g:'i',f:['vergesse','vergisst','vergisst','vergessen','vergesst','vergessen'],c:['die Hausaufgaben','das Handy']},
+ {inf:'werfen',es:'lanzar / tirar',g:'i',f:['werfe','wirfst','wirft','werfen','werft','werfen'],c:['den Ball']},
+ {inf:'sehen',es:'ver',g:'ie',f:['sehe','siehst','sieht','sehen','seht','sehen'],c:['einen Film','Lena','gut']},
+ {inf:'lesen',es:'leer',g:'ie',f:['lese','liest','liest','lesen','lest','lesen'],c:['ein Buch','viel','die Zeitung']},
+ {inf:'empfehlen',es:'recomendar',g:'ie',f:['empfehle','empfiehlst','empfiehlt','empfehlen','empfehlt','empfehlen'],c:['das Restaurant','den Film']},
+ {inf:'haben',es:'tener',g:'x',f:['habe','hast','hat','haben','habt','haben'],c:['Zeit','Hunger','ein Handy']},
+ {inf:'wissen',es:'saber',g:'x',f:['weiß','weißt','weiß','wissen','wisst','wissen'],c:['das','die Antwort']},
+ {inf:'werden',es:'volverse / llegar a ser',g:'x',f:['werde','wirst','wird','werden','werdet','werden'],c:['müde','nervös']}
+];
+const REG=[
+ {inf:'lernen',es:'aprender',g:'r',f:['lerne','lernst','lernt','lernen','lernt','lernen']},
+ {inf:'kaufen',es:'comprar',g:'r',f:['kaufe','kaufst','kauft','kaufen','kauft','kaufen']},
+ {inf:'kommen',es:'venir',g:'r',f:['komme','kommst','kommt','kommen','kommt','kommen']},
+ {inf:'gehen',es:'ir (a pie)',g:'r',f:['gehe','gehst','geht','gehen','geht','gehen']},
+ {inf:'spielen',es:'jugar / tocar',g:'r',f:['spiele','spielst','spielt','spielen','spielt','spielen']},
+ {inf:'trinken',es:'beber',g:'r',f:['trinke','trinkst','trinkt','trinken','trinkt','trinken']},
+ {inf:'wohnen',es:'vivir (residir)',g:'r',f:['wohne','wohnst','wohnt','wohnen','wohnt','wohnen']},
+ {inf:'machen',es:'hacer',g:'r',f:['mache','machst','macht','machen','macht','machen']}
+];
+const STRONG=V.filter(v=>v.g!=='x'), IRR=V.filter(v=>v.g==='x');
+const F=(v,p)=>v.f[PI[p]];
+function regForm(v,p){const st=v.inf.slice(0,-2);let e={ich:'e',du:'st',s3:'t',wir:'en',ihr:'t',p3:'en'}[p];
+  if(/[td]$/.test(st)&&['du','s3','ihr'].includes(p))e='e'+e;
+  if(/(s|ß|z)$/.test(st)&&p==='du')e='t';return st+e}
+function explain(v,p){const f=F(v,p);
+  if(v.g==='x')return `<b>${v.inf}</b> es irregular: ${PLAB[p]} → <b>${f}</b>`;
+  if(v.g==='r')return `<b>${v.inf}</b> es regular, no cambia: ${PLAB[p]} <b>${f}</b>`;
+  if(p==='du'||p==='s3'){let x=`<b>${v.inf}</b> es fuerte (${GL[v.g]}): con <b>${PLAB[p]}</b> cambia → <b>${f}</b>`;
+    if(v.inf==='halten'&&p==='s3')x+=' (¡sin -t extra!)';
+    if(['essen','vergessen','lesen'].includes(v.inf)&&p==='du')x+=' (no se repite la s)';
+    if(v.inf==='nehmen')x+=' (h → mm)';return x}
+  return `Con <b>${PLAB[p]}</b> el verbo NO cambia: <b>${f}</b>`+(v.inf==='halten'&&p==='ihr'?' (raíz en -t → +e)':'')}
+function pickS(p){p=p||rnd(PERS);return{p,s:rnd(SUBJ[p])}}
+function pickP(){return Math.random()<.65?rnd(['du','s3']):rnd(PERS)}
+function sH(s,p){return `<span class="subj" style="color:var(--${p})">${s.t}</span>${s.tag?`<sup class="tag">${s.tag}</sup>`:''}`}
+
+/* ---------- generators ---------- */
+function genPick(){const v=rnd(V),{p,s}=pickS(pickP()),c=rnd(v.c),f=F(v,p);
+  const fake=v.f[1].replace(/st$/,'')+({ich:'e',wir:'en',ihr:'t',p3:'en'}[p]||'');
+  const o=[...new Set([f,regForm(v,p),p==='du'?v.f[2]:p==='s3'?v.f[1]:fake,v.f[3],v.f[4],v.f[0]].filter(Boolean))].slice(0,3);
+  return{type:'btn',key:'k'+v.inf+p+s.t,label:`Elige la forma de <i>${v.inf}</i>`,
+   q:`${sH(s,p)} <span class="blank">______</span> ${c}.`,opts:shuffle(o).map(x=>({v:x,t:x})),ans:f,
+   done:()=>`${sH(s,p)} <span class="fill">${f}</span> ${c}.`,exp:explain(v,p),rev:`${s.t} ${f} ${c}.`}}
+function genForm(){const v=rnd(V),{p,s}=pickS(pickP()),c=rnd(v.c),f=F(v,p);
+  return{type:'input',key:'f'+v.inf+p+s.t,label:`Escribe el verbo <i>${v.inf}</i>`,
+   q:`${sH(s,p)} <span class="blank">______</span> ${c}.`,ans:f,subj:s.t,
+   done:()=>`${sH(s,p)} <span class="fill">${f}</span> ${c}.`,exp:explain(v,p),rev:`${s.t} ${f} ${c}.`}}
+function genUndu(){const v=rnd(V),c=rnd(v.c);
+  if(Math.random()<.5){const f=cap(v.f[1]);
+    return{type:'input',key:'u'+v.inf+'du',label:'Pregunta: <i>Und du?</i>',
+     q:`<span class="old">Ich ${v.f[0]} ${c}. Und du?</span><br><span class="blank">______</span> du auch ${c}?`,ans:f,subj:'',
+     done:()=>`<span class="old">Ich ${v.f[0]} ${c}. Und du?</span><br><span class="fill">${f}</span> du auch ${c}?`,exp:explain(v,'du'),rev:`${f} du auch ${c}?`}}
+  const n=rnd(['Carlos','Lena','Max','Eva']),f=v.f[2];
+  return{type:'input',key:'u'+v.inf+n,label:'Completa con la persona nueva',
+   q:`<span class="old">Ich ${v.f[0]} ${c}. Und ${n}?</span><br>${n} <span class="blank">______</span> auch ${c}.`,ans:f,subj:n,
+   done:()=>`<span class="old">Ich ${v.f[0]} ${c}. Und ${n}?</span><br>${n} <span class="fill">${f}</span> auch ${c}.`,exp:explain(v,'s3'),rev:`${n} ${f} auch ${c}.`}}
+function genGroup(){const v=rnd(Math.random()<.75?V:REG);const a=GL[v.g];
+  return{type:'btn',key:'g'+v.inf,label:'¿Cómo cambia con <i>du</i> y <i>er/sie/es</i>?',
+   q:`<b>${v.inf}</b> <span class="old">(${v.es})</span><br><span class="old">ich ${v.f[0]} → du ???</span>`,
+   opts:['a → ä','au → äu','e → i','e → ie','irregular','no cambia'].map(x=>({v:x,t:x})),ans:a,
+   done:()=>`<b>${v.inf}</b> <span class="old">(${v.es})</span><br><span class="old">ich ${v.f[0]} → du</span> <span class="fill">${v.f[1]}</span>`,
+   exp:v.g==='r'?`<b>${v.inf}</b> es regular: du ${v.f[1]}, er ${v.f[2]}`:v.g==='x'?`<b>${v.inf}</b> es irregular: du ${v.f[1]}, er ${v.f[2]}`:`<b>${v.inf}</b>: ${a} → du ${v.f[1]}, er ${v.f[2]}`,
+   rev:`${v.inf}: ${a} (du ${v.f[1]})`}}
+function genSig(){const all=V.concat(REG),v=rnd(all);
+  const o=shuffle([v.es,...shuffle(all.filter(x=>x.es!==v.es)).slice(0,3).map(x=>x.es)]);
+  return{type:'btn',wide:true,key:'m'+v.inf,label:'¿Qué significa?',
+   q:`<b>${v.inf}</b><br><span class="old">du ${v.f[1]} · er ${v.f[2]}</span>`,opts:o.map(x=>({v:x,t:x})),ans:v.es,
+   done:()=>`<b>${v.inf}</b> = <span class="fill">${v.es}</span>`,exp:`<b>${v.inf}</b> = ${v.es}`,rev:`${v.inf} = ${v.es}`}}
+function genHWH(){const v=rnd(IRR),{p,s}=pickS(),c=rnd(v.c),f=F(v,p);
+  return{type:'btn',key:'h'+v.inf+p+s.t,label:`Elige la forma de <i>${v.inf}</i>`,
+   q:`${sH(s,p)} <span class="blank">______</span> ${c}.`,opts:[...new Set(v.f)].map(x=>({v:x,t:x})),ans:f,
+   done:()=>`${sH(s,p)} <span class="fill">${f}</span> ${c}.`,exp:explain(v,p),rev:`${s.t} ${f} ${c}.`}}
+function genMatch(){const vs=shuffle(V).slice(0,5),pi=rnd([1,2]),pl=pi===1?'du':'er/sie/es';
+  return{type:'match',key:'x'+vs.map(v=>v.inf).join(),label:`Parejas: une cada verbo con su forma de <i>${pl}</i>`,
+   q:`<span class="old">Toca un verbo y luego su forma con <b>${pl}</b>.</span>`,
+   pairs:vs.map(v=>[v.inf,v.f[pi]]),ans:vs.map(v=>`${v.inf} → ${v.f[pi]}`).join(' · '),
+   done:()=>`<span class="old">Parejas con <b>${pl}</b></span>`,exp:'Recuerda: la vocal cambia solo con <b>du</b> y <b>er/sie/es</b>.',rev:vs.map(v=>`${v.inf} → ${v.f[pi]}`).join(' · ')}}
+const genMix=()=>rnd([genPick,genForm,genUndu,genGroup,genSig,genHWH])();
+const genBlitz=()=>rnd([genPick,genPick,genGroup,genSig,genHWH])();
+
+const MODES=[
+ {id:'cheat',icon:'📒',name:'Chuleta',de:'Spickzettel',d:'Repasa las reglas antes de jugar',cheat:true,wide:true},
+ {id:'l2pick',icon:'🔄',name:'Elige la forma',de:'Welche Form?',d:'¿fährst o fahrst?',gen:genPick,n:10},
+ {id:'l2group',icon:'🗂️',name:'¿Cómo cambia?',de:'a→ä · e→i · e→ie',d:'Clasifica el verbo',gen:genGroup,n:10},
+ {id:'l2form',icon:'⌨️',name:'Escribe el verbo',de:'Konjugieren',d:'Escribe la forma completa',gen:genForm,n:10},
+ {id:'l2undu',icon:'💬',name:'Und du?',de:'Ich lese… und du?',d:'Como en los ejercicios de clase',gen:genUndu,n:8},
+ {id:'l2match',icon:'🃏',name:'Parejas',de:'Memory',d:'Une el verbo con su forma',gen:genMatch,n:4},
+ {id:'l2sig',icon:'🇲🇽',name:'¿Qué significa?',de:'Bedeutung',d:'Vocabulario de los verbos',gen:genSig,n:10},
+ {id:'l2hwh',icon:'⭐',name:'haben · wissen · werden',de:'Superirregulares',d:'hast, weiß, wirst…',gen:genHWH,n:10},
+ {id:'l2mix',icon:'🏆',name:'Prueba final',de:'Mix-Test',d:'15 preguntas de todo',gen:genMix,n:15},
+ {id:'l2blitz',icon:'⚡',name:'Blitz 60 s',de:'Schnell!',d:'¿Cuántas aciertas en 1 minuto?',gen:genBlitz,timed:60}
+];
+
+/* ---------- UI ---------- */
+function show(id){['menu','cheat','play','end'].forEach(s=>$('#'+s).classList.toggle('hidden',s!==id));window.scrollTo(0,0)}
+function stars(p){return p>=.9?3:p>=.7?2:p>=.5?1:0}
+function starStr(n){return '⭐'.repeat(n)+'<span style="opacity:.25">'+'⭐'.repeat(3-n)+'</span>'}
+function renderMenu(){
+  $('#xp').textContent=`⚡ ${DATA.xp||0} XP`;
+  $('#modes').innerHTML=MODES.map(m=>{
+    let st='';if(m.timed){const b=DATA.best[m.id];st=b?`<span class="stars">🏅 ${b}</span>`:''}
+    else if(!m.cheat){const b=DATA.best[m.id];st=b!=null?`<span class="stars">${starStr(stars(b))}</span>`:''}
+    return `<button class="mode ${m.wide?'wide':''}" onclick="start('${m.id}')"><span class="ic">${m.icon}</span><div><b>${m.name}</b><i>${m.de}</i><span class="d">${m.d}</span></div>${st}</button>`}).join('');
+}
+
+let S=null,timerId=null;
+function start(id){const m=MODES.find(x=>x.id===id);if(m.cheat){show('cheat');return}
+  S={m,i:0,ok:0,total:0,streak:0,best:0,pts:0,mist:[],used:new Set(),answered:false,t0:Date.now()};
+  show('play');$('#bar').classList.toggle('time',!!m.timed);
+  if(m.timed){clearInterval(timerId);timerId=setInterval(tick,100)}
+  nextQ()}
+function tick(){const left=S.m.timed-(Date.now()-S.t0)/1000;
+  $('#bar>div').style.width=Math.max(0,left/S.m.timed*100)+'%';
+  $('#streak').textContent=`⏱ ${Math.ceil(Math.max(0,left))}`;
+  if(left<=0){clearInterval(timerId);finish()}}
+function newQ(){let q;for(let k=0;k<25;k++){q=S.m.gen();if(!S.used.has(q.key))break}S.used.add(q.key);return q}
+function nextQ(){
+  if(!S.m.timed&&S.i>=S.m.n){finish();return}
+  const q=S.q=newQ();S.answered=false;
+  if(!S.m.timed){$('#bar>div').style.width=(S.i/S.m.n*100)+'%';$('#streak').textContent=S.streak>=2?`🔥 ${S.streak}`:''}
+  $('#qlabel').innerHTML=(S.m.timed?`✔ ${S.ok} · `:`${S.i+1}/${S.m.n} · `)+q.label;
+  $('#qtext').innerHTML=q.q;$('#fb').className='fb';$('#next').classList.add('hidden');
+  const body=$('#qbody');
+  if(q.type==='btn'){
+    body.innerHTML=`<div class="opts ${q.wide?'wide':''}">`+q.opts.map((o,i)=>`<button class="opt" data-v="${encodeURIComponent(o.v)}">${o.t}</button>`).join('')+'</div>';
+    body.querySelectorAll('.opt').forEach(b=>b.onclick=()=>answer(decodeURIComponent(b.dataset.v),b));
+  }else if(q.type==='input'){
+    body.innerHTML=`<div class="inrow"><input class="ans" id="inp" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="escribe aquí…"><button class="btn" id="chk">OK</button></div>
+    <div class="keys">${['ä','ö','ü','ß'].map(k=>`<button class="key">${k}</button>`).join('')}</div>`;
+    const inp=$('#inp');setTimeout(()=>inp.focus(),50);
+    body.querySelectorAll('.key').forEach(k=>k.onclick=()=>{const p=inp.selectionStart??inp.value.length;inp.value=inp.value.slice(0,p)+k.textContent+inp.value.slice(inp.selectionEnd??p);inp.focus();inp.setSelectionRange(p+1,p+1)});
+    $('#chk').onclick=()=>{if(inp.value.trim())answer(inp.value)};
+  }else if(q.type==='tiles'){
+    S.bank=q.tiles.slice();S.row=[];drawTiles();
+  }else if(q.type==='match'){
+    S.mt={L:shuffle(q.pairs.map(x=>x[0])),R:shuffle(q.pairs.map(x=>x[1])),sel:null,err:0,ok:new Set()};drawMatch();
+  }
+}
+function drawMatch(){const q=S.q,M=S.mt;
+  $('#qbody').innerHTML=`<div class="match"><div class="col">${M.L.map(t=>`<button class="mt ${M.ok.has(t)?'done':''} ${M.sel===t?'sel':''}" data-l="${t}">${t}</button>`).join('')}</div>
+   <div class="col">${M.R.map(t=>`<button class="mt ${[...M.ok].some(l=>q.pairs.find(p=>p[0]===l)[1]===t)?'done':''}" data-r="${t}">${t}</button>`).join('')}</div></div>
+   <p class="label" style="margin-top:10px">Errores: ${M.err}</p>`;
+  if(S.answered)return;
+  $('#qbody').querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{if(M.ok.has(b.dataset.l))return;M.sel=b.dataset.l;drawMatch()});
+  $('#qbody').querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{if(!M.sel||b.classList.contains('done'))return;
+    const good=q.pairs.find(p=>p[0]===M.sel)[1]===b.dataset.r;
+    if(good){M.ok.add(M.sel);M.sel=null;beep(true);drawMatch();if(M.ok.size===q.pairs.length)answer(M.err===0?q.ans:'x')}
+    else{M.err++;beep(false);b.classList.add('no');setTimeout(()=>{M.sel=null;drawMatch()},450)}});
+}
+function drawTiles(){const q=S.q;
+  const rowHtml=S.row.map((t,i)=>`<button class="tile" data-i="${i}">${i===0?cap(t):t}</button>`).join('');
+  $('#qbody').innerHTML=`<div class="tiles answer" id="row">${rowHtml}<span class="punct">${S.row.length?q.punct:''}</span></div>
+   <div class="tiles" id="bank">${S.bank.map((t,i)=>`<button class="tile" data-i="${i}">${t}</button>`).join('')}</div>
+   <div class="actions" style="justify-content:space-between"><button class="btn ghost" id="clr">↺ Borrar</button><button class="btn" id="chk" ${S.bank.length?'disabled':''}>Comprobar</button></div>`;
+  if(S.answered)return;
+  $('#row').querySelectorAll('.tile').forEach(b=>b.onclick=()=>{S.bank.push(S.row.splice(+b.dataset.i,1)[0]);drawTiles()});
+  $('#bank').querySelectorAll('.tile').forEach(b=>b.onclick=()=>{S.row.push(S.bank.splice(+b.dataset.i,1)[0]);drawTiles()});
+  $('#clr').onclick=()=>{S.bank=S.bank.concat(S.row);S.row=[];drawTiles()};
+  $('#chk').onclick=()=>answer(S.row.join(' '));
+}
+const PRAISE=['Super!','Toll!','Sehr gut!','Genau!','Perfekt!','Klasse!','Wunderbar!'];
+function answer(val,btn){
+  if(S.answered)return;S.answered=true;const q=S.q;let ok=false,note='';
+  if(q.type==='btn'||q.type==='match')ok=val===q.ans;
+  else if(q.type==='input'){const u=norm(val),a=q.ans.toLowerCase(),sj=q.subj.toLowerCase();
+    if(u===a||u===sj+' '+a)ok=true;
+    else if(a.includes('ß')&&(u.replace(/ss/g,'ß')===a||u.replace(/ss/g,'ß')===sj+' '+a)){ok=true;note='Ojo: se escribe con <b>ß</b> 😉'}
+    $('#inp').disabled=true;$('#chk').disabled=true;}
+  else if(q.type==='tiles')ok=q.answers.includes(norm(val));
+  S.total++;S.i++;
+  if(ok){S.ok++;S.streak++;S.best=Math.max(S.best,S.streak);S.pts+=10+Math.min(10,(S.streak-1)*2)}
+  else{S.streak=0;S.mist.push(q.rev)}
+  beep(ok);
+  if(q.type==='btn'){$('#qbody').querySelectorAll('.opt').forEach(b=>{b.disabled=true;const v=decodeURIComponent(b.dataset.v);if(v===q.ans)b.classList.add('ok');else if(b===btn)b.classList.add('bad')})}
+  if(q.type==='tiles')drawTiles();
+  if(q.type==='match'){drawMatch();if(!ok)q.exp=`Tuviste ${S.mt.err} error${S.mt.err>1?'es':''}. `+q.exp}
+  $('#qtext').innerHTML=q.done(ok);
+  if(!ok)$('#qcard').classList.add('shake');setTimeout(()=>$('#qcard').classList.remove('shake'),350);
+  const fb=$('#fb');
+  fb.className='fb show '+(ok?'ok':'bad');
+  fb.innerHTML=ok?`<h3>✅ ${rnd(PRAISE)} ${S.streak>=3?'🔥'+S.streak:''}</h3>${note?`<div class="exp">${note}</div>`:''}<div class="exp">${q.exp}</div>`
+    :`<h3>❌ Leider falsch</h3><div>Correcto: <span class="corr">${q.ans}</span></div><div class="exp">${q.exp}</div>`;
+  if(S.m.timed){setTimeout(()=>{if(S&&S.m.timed&&(Date.now()-S.t0)/1000<S.m.timed)nextQ()},ok?550:1500)}
+  else{$('#next').classList.remove('hidden');$('#next').focus()}
+}
+$('#next').onclick=()=>nextQ();
+document.addEventListener('keydown',e=>{if(e.key!=='Enter'||$('#play').classList.contains('hidden')||!S)return;
+  if(S.answered&&!S.m.timed){e.preventDefault();nextQ()}
+  else if(!S.answered&&S.q.type==='input'){const v=$('#inp').value;if(v.trim()){e.preventDefault();answer(v)}}});
+function quit(){clearInterval(timerId);S=null;renderMenu();show('menu')}
+function finish(){clearInterval(timerId);const m=S.m;let html;
+  DATA.xp=(DATA.xp||0)+S.pts;
+  if(m.timed){const prev=DATA.best[m.id]||0,rec=S.ok>prev;DATA.best[m.id]=Math.max(prev,S.ok);
+    html=`<div class="st">⚡</div><div class="big">${S.ok}</div><p class="sub">respuestas correctas en 60 segundos${rec&&S.ok?' · 🎉 ¡Nuevo récord!':` · Récord: ${DATA.best[m.id]}`}</p>`;
+    if(rec&&S.ok)confetti()}
+  else{const p=S.ok/m.n,st=stars(p);DATA.best[m.id]=Math.max(DATA.best[m.id]||0,p);
+    const msg=st===3?'Ausgezeichnet! 🤩':st===2?'Sehr gut! 💪':st===1?'Gut! Sigue practicando 🙂':'¡Repasa la chuleta y vuelve a intentar! 📒';
+    html=`<div class="st">${starStr(st)}</div><div class="big">${S.ok}/${m.n}</div><p class="sub">${msg} · Mejor racha: 🔥${S.best}</p>`;
+    if(st>=2)confetti()}
+  save();
+  sendResult({name:NAME||'(sin nombre)',lektion:'L2',mode:m.id,ok:S.ok,total:m.timed?S.total:m.n,mist:S.mist.slice(0,20),secs:Math.round((Date.now()-S.t0)/1000)});
+  html+=`<p class="pill" style="display:inline-block">+${S.pts} XP</p>`;
+  if(S.mist.length)html+=`<ul class="mist"><li style="background:none;padding:0 0 4px;color:var(--mut)">Para repasar:</li>${S.mist.map(x=>`<li><b>✎</b> ${x}</li>`).join('')}</ul>`;
+  html+=`<div class="actions" style="justify-content:center;margin-top:18px"><button class="btn ghost" onclick="quit()">Menú</button><button class="btn" onclick="start('${m.id}')">Otra vez ↻</button></div>`;
+  $('#endcard').innerHTML=html;show('end')}
+function confetti(){const c=['#ffcc00','#dd2a2a','#7c5cff','#2ecc71','#5aa9ff','#ff6fae'];
+  for(let i=0;i<70;i++){const d=document.createElement('div');d.className='confetti';d.style.left=Math.random()*100+'vw';d.style.background=rnd(c);
+    d.style.animationDuration=(1.8+Math.random()*1.6)+'s';d.style.animationDelay=Math.random()*.4+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),4000)}}
+/* ---------- student name + results ---------- */
+let NAME='';try{NAME=localStorage.getItem('dt-name')||''}catch(e){}
+function askName(){$('#nameinp').value=NAME;$('#namebox').classList.remove('hidden');setTimeout(()=>$('#nameinp').focus(),50)}
+function setName(){const v=$('#nameinp').value.trim().slice(0,40);if(!v){$('#nameinp').focus();return}
+  NAME=v;try{localStorage.setItem('dt-name',v)}catch(e){}$('#namebox').classList.add('hidden');$('#who').textContent='👤 '+NAME}
+$('#namebtn').onclick=setName;$('#nameinp').onkeydown=e=>{if(e.key==='Enter'){e.stopPropagation();setName()}};
+$('#who').onclick=askName;
+if(NAME)$('#who').textContent='👤 '+NAME;else askName();
+function sendResult(r){try{fetch('/api/result',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(r)}).catch(()=>{})}catch(e){}}
+renderMenu();
+</script>
+</body>
+</html>
