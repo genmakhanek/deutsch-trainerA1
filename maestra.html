@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Panel de maestra · Deutsch-Trainer</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5f6fb;--card:#fff;--line:#e3e5ef;--txt:#1d1f33;--mut:#6b6f8a;--pri:#5a3dff;--ok:#1f9d55;--mid:#d68a00;--bad:#d64545}
+*{box-sizing:border-box}
+body{margin:0;font-family:Nunito,system-ui,sans-serif;background:var(--bg);color:var(--txt)}
+.wrap{max-width:1050px;margin:0 auto;padding:24px 16px 60px}
+.flag{display:inline-block;width:34px;height:23px;border-radius:5px;background:linear-gradient(#111 0 33%,#dd2a2a 33% 66%,#ffcc00 66%);vertical-align:middle;margin-right:8px}
+h1{font-weight:900;margin:0 0 4px;font-size:1.6rem}
+.sub{color:var(--mut);font-weight:700;margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px;box-shadow:0 4px 14px #0000000a}
+input,select{font:inherit;font-weight:700;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff}
+button{font:inherit;font-weight:800;border:0;border-radius:10px;padding:10px 16px;cursor:pointer;background:var(--pri);color:#fff}
+button.ghost{background:#eef0f8;color:var(--txt)}
+button.x{background:none;color:var(--mut);padding:4px 8px}
+button.x:hover{color:var(--bad)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.stud{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.s{border:1px solid var(--line);border-radius:14px;padding:14px;cursor:pointer;background:#fff}
+.s:hover{border-color:var(--pri)}
+.s b{font-size:1.1rem}
+.s .m{color:var(--mut);font-weight:700;font-size:.9rem}
+.big{font-size:1.6rem;font-weight:900}
+table{width:100%;border-collapse:collapse;font-weight:700;font-size:.95rem}
+th{text-align:left;color:var(--mut);font-size:.82rem;text-transform:uppercase;padding:8px;border-bottom:2px solid var(--line)}
+td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.badge{display:inline-block;border-radius:99px;padding:3px 10px;color:#fff;font-weight:900;font-size:.88rem}
+details summary{cursor:pointer;color:var(--pri)}
+details ul{margin:6px 0 0;padding-left:18px;color:var(--mut)}
+.err{color:var(--bad);font-weight:800}
+.hidden{display:none}
+.modes{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:10px}
+.mo{background:#f7f8fc;border-radius:10px;padding:8px 10px;font-size:.88rem}
+.mo b{display:block}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1><span class="flag"></span>Panel de maestra</h1>
+  <p class="sub">Resultados de los alumnos en el Deutsch-Trainer</p>
+
+  <div class="card" id="login">
+    <div class="row">
+      <input type="password" id="pass" placeholder="Contraseña" style="flex:1;min-width:200px">
+      <button id="enter">Entrar</button>
+    </div>
+    <p class="err" id="lerr"></p>
+  </div>
+
+  <div id="app" class="hidden">
+    <div class="card">
+      <div class="row" style="justify-content:space-between">
+        <b style="font-size:1.15rem">👥 Alumnos</b>
+        <div class="row"><button class="ghost" id="reload">↻ Actualizar</button><button class="ghost" id="logout">Salir</button></div>
+      </div>
+      <div class="stud" id="studs" style="margin-top:12px"></div>
+    </div>
+    <div class="card">
+      <div class="row" style="justify-content:space-between">
+        <b style="font-size:1.15rem" id="ttl">📋 Todos los resultados</b>
+        <div class="row">
+          <select id="fname"></select>
+          <button class="ghost hidden" id="delname">🗑 Borrar alumno</button>
+        </div>
+      </div>
+      <div class="modes" id="modesum"></div>
+      <div style="overflow-x:auto;margin-top:12px"><table>
+        <thead><tr><th>Fecha</th><th>Alumno</th><th>Lección · Juego</th><th>Resultado</th><th>Tiempo</th><th>Errores</th><th></th></tr></thead>
+        <tbody id="tb"></tbody>
+      </table></div>
+    </div>
+  </div>
+</div>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const MODES={end:'Terminaciones',sein:'Verbo sein',form:'Escribe el verbo',pron:'Pronombres',w:'Preguntas W',jnd:'Ja · Nein · Doch',satz:'Ordena la frase',mix:'Prueba final',blitz:'Blitz 60 s'};
+let PASS='',ROWS=[],SEL='';
+try{PASS=sessionStorage.getItem('dt-pass')||''}catch(e){}
+async function api(path,opt={}){const r=await fetch(path,{...opt,headers:{'x-pass':PASS,'content-type':'application/json'}});
+  if(r.status===401)throw new Error('auth');if(r.status===503)throw new Error('nopass');if(!r.ok)throw new Error('net');return r.json()}
+async function load(){
+  try{ROWS=await api('/api/results')}
+  catch(e){$('#app').classList.add('hidden');$('#login').classList.remove('hidden');
+    $('#lerr').textContent=e.message==='auth'?'Contraseña incorrecta.':e.message==='nopass'?'Falta configurar la contraseña en Cloudflare (TEACHER_PASS).':'No se pudo conectar.';return}
+  try{sessionStorage.setItem('dt-pass',PASS)}catch(e){}
+  $('#login').classList.add('hidden');$('#app').classList.remove('hidden');render()}
+const pct=r=>r.mode==='blitz'?null:(r.total?r.ok/r.total:0);
+const col=p=>p>=.9?'var(--ok)':p>=.7?'#3a8f5c':p>=.5?'var(--mid)':'var(--bad)';
+const fdate=ts=>new Date(ts).toLocaleString('es-MX',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'});
+const fsecs=s=>s>=60?Math.floor(s/60)+' min '+(s%60)+' s':s+' s';
+function render(){
+  const names=[...new Set(ROWS.map(r=>r.name))].sort((a,b)=>a.localeCompare(b));
+  $('#studs').innerHTML=names.length?names.map(n=>{const rs=ROWS.filter(r=>r.name===n),ps=rs.map(pct).filter(p=>p!==null);
+    const avg=ps.length?ps.reduce((a,b)=>a+b,0)/ps.length:null;
+    return `<div class="s" data-n="${esc(n)}"><b>👤 ${esc(n)}</b><div class="big" style="color:${avg===null?'var(--mut)':col(avg)}">${avg===null?'—':Math.round(avg*100)+' %'}</div>
+      <div class="m">${rs.length} juegos · último: ${fdate(rs[0].ts)}</div></div>`}).join(''):'<p class="sub">Todavía no hay resultados.</p>';
+  $('#studs').querySelectorAll('.s').forEach(d=>d.onclick=()=>{SEL=d.dataset.n;render()});
+  if(SEL&&!names.includes(SEL))SEL='';
+  $('#fname').innerHTML='<option value="">Todos los alumnos</option>'+names.map(n=>`<option ${n===SEL?'selected':''}>${esc(n)}</option>`).join('');
+  $('#delname').classList.toggle('hidden',!SEL);
+  $('#ttl').textContent=SEL?'📋 '+SEL:'📋 Todos los resultados';
+  const rows=SEL?ROWS.filter(r=>r.name===SEL):ROWS;
+  // resumen por juego
+  if(SEL){const by={};rows.forEach(r=>{(by[r.mode]=by[r.mode]||[]).push(r)});
+    $('#modesum').innerHTML=Object.keys(MODES).filter(k=>by[k]).map(k=>{const rs=by[k];
+      if(k==='blitz')return `<div class="mo"><b>${MODES[k]}</b>Récord: ${Math.max(...rs.map(r=>r.ok))} · ${rs.length}×</div>`;
+      const best=Math.max(...rs.map(pct));return `<div class="mo"><b>${MODES[k]}</b><span style="color:${col(best)}">Mejor: ${Math.round(best*100)} %</span> · ${rs.length}×</div>`}).join('')}
+  else $('#modesum').innerHTML='';
+  $('#tb').innerHTML=rows.map(r=>{const p=pct(r);let mist=[];try{mist=JSON.parse(r.mist)||[]}catch(e){}
+    const res=p===null?`<span class="badge" style="background:var(--pri)">⚡ ${r.ok} correctas</span>`:`<span class="badge" style="background:${col(p)}">${r.ok}/${r.total}</span>`;
+    return `<tr><td>${fdate(r.ts)}</td><td>${esc(r.name)}</td><td>${esc(r.lektion)} · ${esc(MODES[r.mode]||r.mode)}</td><td>${res}</td><td>${fsecs(r.secs)}</td>
+      <td>${mist.length?`<details><summary>${mist.length} error${mist.length>1?'es':''}</summary><ul>${mist.map(m=>`<li>${esc(m)}</li>`).join('')}</ul></details>`:'✅'}</td>
+      <td><button class="x" title="Borrar" data-id="${r.id}">✕</button></td></tr>`}).join('');
+  $('#tb').querySelectorAll('.x').forEach(b=>b.onclick=async()=>{if(!confirm('¿Borrar este resultado?'))return;await api('/api/delete',{method:'POST',body:JSON.stringify({id:+b.dataset.id})});load()});
+}
+$('#fname').onchange=e=>{SEL=e.target.value;render()};
+$('#delname').onclick=async()=>{if(!confirm('¿Borrar TODOS los resultados de '+SEL+'?'))return;await api('/api/delete',{method:'POST',body:JSON.stringify({name:SEL})});SEL='';load()};
+$('#enter').onclick=()=>{PASS=$('#pass').value;load()};
+$('#pass').onkeydown=e=>{if(e.key==='Enter'){PASS=$('#pass').value;load()}};
+$('#reload').onclick=load;
+$('#logout').onclick=()=>{PASS='';try{sessionStorage.removeItem('dt-pass')}catch(e){}location.reload()};
+if(PASS)load();
+</script>
+</body>
+</html>

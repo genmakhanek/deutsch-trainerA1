@@ -105,6 +105,10 @@ table.cj em{font-style:normal;color:var(--acc)}
 .pos span{background:var(--card2);border-radius:10px;padding:6px 10px;font-weight:800}
 .pos span.v{background:var(--acc);color:#222}
 .hidden{display:none!important}
+.modal{position:fixed;inset:0;background:#0009;display:grid;place-items:center;z-index:50;padding:16px}
+.modal .card{max-width:420px;width:100%;text-align:center}
+.modal h2{margin:0 0 6px;font-weight:900}
+.modal input{width:100%;margin:12px 0}
 .confetti{position:fixed;top:-20px;width:10px;height:14px;border-radius:2px;z-index:99;pointer-events:none;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
 @media(max-width:520px){.q{font-size:1.3rem}h1{font-size:1.4rem}.opt{font-size:1.1rem}}
@@ -115,6 +119,7 @@ table.cj em{font-style:normal;color:var(--acc)}
 <header>
   <a class="brand" href="index.html"><div class="flag"></div><div><b>Deutsch-Trainer</b><small>Lektion 1 · Verben</small></div></a>
   <div style="display:flex;gap:8px;align-items:center">
+    <button class="pill" id="who" style="color:var(--txt);cursor:pointer;font:inherit;font-weight:800"></button>
     <span class="pill" id="xp">⚡ 0 XP</span>
     <button class="iconbtn" id="snd" title="Sonido">🔊</button>
   </div>
@@ -209,6 +214,12 @@ table.cj em{font-style:normal;color:var(--acc)}
 <section id="end" class="hidden"><div class="card end" id="endcard"></div></section>
 </div>
 
+<div class="modal hidden" id="namebox"><div class="card">
+  <h2>👋 Hallo! Wie heißt du?</h2>
+  <p class="sub" style="margin:0">Escribe tu nombre para que tu maestra vea tu progreso.</p>
+  <input class="ans" id="nameinp" maxlength="40" placeholder="Tu nombre">
+  <button class="btn" id="namebtn">Los geht's! 🚀</button>
+</div></div>
 <script>
 const $=s=>document.querySelector(s);
 const rnd=a=>a[Math.floor(Math.random()*a.length)];
@@ -489,6 +500,7 @@ function finish(){clearInterval(timerId);const m=S.m;let html;
     html=`<div class="st">${starStr(st)}</div><div class="big">${S.ok}/${m.n}</div><p class="sub">${msg} · Mejor racha: 🔥${S.best}</p>`;
     if(st>=2)confetti()}
   save();
+  sendResult({name:NAME||'(sin nombre)',lektion:'L1',mode:m.id,ok:S.ok,total:m.timed?S.total:m.n,mist:S.mist.slice(0,20),secs:Math.round((Date.now()-S.t0)/1000)});
   html+=`<p class="pill" style="display:inline-block">+${S.pts} XP</p>`;
   if(S.mist.length)html+=`<ul class="mist"><li style="background:none;padding:0 0 4px;color:var(--mut)">Para repasar:</li>${S.mist.map(x=>`<li><b>✎</b> ${x}</li>`).join('')}</ul>`;
   html+=`<div class="actions" style="justify-content:center;margin-top:18px"><button class="btn ghost" onclick="quit()">Menú</button><button class="btn" onclick="start('${m.id}')">Otra vez ↻</button></div>`;
@@ -496,6 +508,15 @@ function finish(){clearInterval(timerId);const m=S.m;let html;
 function confetti(){const c=['#ffcc00','#dd2a2a','#7c5cff','#2ecc71','#5aa9ff','#ff6fae'];
   for(let i=0;i<70;i++){const d=document.createElement('div');d.className='confetti';d.style.left=Math.random()*100+'vw';d.style.background=rnd(c);
     d.style.animationDuration=(1.8+Math.random()*1.6)+'s';d.style.animationDelay=Math.random()*.4+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),4000)}}
+/* ---------- student name + results ---------- */
+let NAME='';try{NAME=localStorage.getItem('dt-name')||''}catch(e){}
+function askName(){$('#nameinp').value=NAME;$('#namebox').classList.remove('hidden');setTimeout(()=>$('#nameinp').focus(),50)}
+function setName(){const v=$('#nameinp').value.trim().slice(0,40);if(!v){$('#nameinp').focus();return}
+  NAME=v;try{localStorage.setItem('dt-name',v)}catch(e){}$('#namebox').classList.add('hidden');$('#who').textContent='👤 '+NAME}
+$('#namebtn').onclick=setName;$('#nameinp').onkeydown=e=>{if(e.key==='Enter'){e.stopPropagation();setName()}};
+$('#who').onclick=askName;
+if(NAME)$('#who').textContent='👤 '+NAME;else askName();
+function sendResult(r){try{fetch('/api/result',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(r)}).catch(()=>{})}catch(e){}}
 renderMenu();
 </script>
 </body>

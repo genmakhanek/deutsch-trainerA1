@@ -3,3 +3,6 @@ wrangler.jsonc
 .assetsignore
 README.md
 node_modules
+src
+.wrangler
+.dev.vars
