@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Deutsch-Trainer</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:Nunito,system-ui,sans-serif;color:#f4f4ff;min-height:100vh;
+background:radial-gradient(1000px 600px at 0% -10%,#3b2a80 0,transparent 60%),radial-gradient(900px 500px at 110% 0%,#0f4470 0,transparent 55%),#141428}
+.wrap{max-width:760px;margin:0 auto;padding:28px 16px 60px}
+.flag{width:54px;height:36px;border-radius:7px;background:linear-gradient(#111 0 33%,#dd2a2a 33% 66%,#ffcc00 66%);box-shadow:0 4px 14px #0007}
+h1{font-size:2rem;font-weight:900;margin:14px 0 4px}
+p{color:#a9a9cf;font-weight:700;margin:0 0 22px}
+.l{display:flex;align-items:center;gap:16px;background:linear-gradient(120deg,#5a3dff,#2b7bff);border-radius:20px;padding:18px;text-decoration:none;color:#fff;margin-bottom:12px;transition:transform .12s}
+.l:hover{transform:translateY(-3px)}
+.l .n{font-size:2rem;font-weight:900;background:#ffffff22;border-radius:14px;width:58px;height:58px;display:grid;place-items:center;flex:none}
+.l b{font-size:1.2rem;display:block}
+.l span{font-weight:700;opacity:.85}
+.l.off{background:#1f1f3d;border:1px dashed #3a3a6a;color:#a9a9cf;pointer-events:none}
+.xp{float:right;background:#1f1f3d;border:1px solid #3a3a6a;border-radius:99px;padding:6px 12px;font-weight:800}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="xp" id="xp"></span>
+  <div class="flag"></div>
+  <h1>Deutsch-Trainer 🇩🇪</h1>
+  <p>Practica la gramática de cada lección con juegos rápidos.</p>
+  <a class="l" href="lektion-01.html"><div class="n">1</div><div><b>Lektion 1 · Verben konjugieren</b><span>Terminaciones, sein, pronombres, preguntas W, Ja/Nein/Doch</span></div></a>
+  <a class="l off"><div class="n">2</div><div><b>Lektion 2 · Starke Verben</b><span>Muy pronto…</span></div></a>
+</div>
+<script>
+try{const d=JSON.parse(localStorage.getItem('dt-l1'));if(d&&d.xp)document.getElementById('xp').textContent='⚡ '+d.xp+' XP'}catch(e){}
+</script>
+</body>
+</html>
